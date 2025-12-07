@@ -1,0 +1,120 @@
+{
+    "name": "YouTube Tracker Sync",
+    "nodes": [
+        {
+            "parameters": {
+                "rule": {
+                    "interval": [
+                        {
+                            "field": "minutes",
+                            "minutesInterval": 15
+                        }
+                    ]
+                }
+            },
+            "name": "Schedule",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1,
+            "position": [
+                250,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "operation": "getAll",
+                "table": "youtube_channels",
+                "returnAll": true
+            },
+            "name": "Get Channels",
+            "type": "n8n-nodes-base.supabase",
+            "typeVersion": 1,
+            "position": [
+                450,
+                300
+            ],
+            "credentials": {
+                "supabaseApi": {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "name": "Supabase account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "resource": "channel",
+                "operation": "get",
+                "channelId": "={{$json.id}}",
+                "part": "snippet,contentDetails,statistics"
+            },
+            "name": "YouTube API",
+            "type": "n8n-nodes-base.youTube",
+            "typeVersion": 1,
+            "position": [
+                650,
+                300
+            ],
+            "credentials": {
+                "youTubeOAuth2Api": {
+                    "id": "YOUR_YOUTUBE_CRED_ID",
+                    "name": "YouTube account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "table": "youtube_videos",
+                "columns": "channel_id, title, url, published_at, thumbnail, description",
+                "options": {}
+            },
+            "name": "Save Videos",
+            "type": "n8n-nodes-base.supabase",
+            "typeVersion": 1,
+            "position": [
+                850,
+                300
+            ],
+            "credentials": {
+                "supabaseApi": {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "name": "Supabase account"
+                }
+            }
+        }
+    ],
+    "connections": {
+        "Schedule": {
+            "main": [
+                [
+                    {
+                        "node": "Get Channels",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Get Channels": {
+            "main": [
+                [
+                    {
+                        "node": "YouTube API",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "YouTube API": {
+            "main": [
+                [
+                    {
+                        "node": "Save Videos",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    }
+}
