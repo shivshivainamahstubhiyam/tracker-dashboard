@@ -24,7 +24,7 @@ A unified dashboard for tracking YouTube channels, News articles, and LinkedIn a
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/tracker-dashboard.git
+git clone https://github.com/parmarjh/tracker-dashboard.git
 
 # Navigate to project
 cd tracker-dashboard
@@ -74,7 +74,7 @@ Import the workflow files into your n8n instance:
 
 ## 🌐 Live Demo
 
-Visit the live demo: [https://YOUR_USERNAME.github.io/tracker-dashboard/](https://YOUR_USERNAME.github.io/tracker-dashboard/)
+Visit the live demo: [https://parmarjh.github.io/tracker-dashboard/](https://parmarjh.github.io/tracker-dashboard/)
 
 ## 📝 License
 
