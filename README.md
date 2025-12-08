@@ -74,7 +74,7 @@ Import the workflow files into your n8n instance:
 
 ## 🌐 Live Demo
 
-Visit the live demo: [https://parmarjh.github.io/tracker-dashboard/](https://sync-dev-joy.lovable.app/)
+Visit the live demo: [https://shivshivainamahstubhiyam.github.io/tracker-dashboard/](https://sync-dev-joy.lovable.app/)
 
 ## 📝 License
 
