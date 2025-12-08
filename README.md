@@ -24,7 +24,7 @@ A unified dashboard for tracking YouTube channels, News articles, and LinkedIn a
 
 ```bash
 # Clone the repository
-git clone https://github.com/parmarjh/tracker-dashboard.git
+git clone https://github.com/shivshivainamahstubhiyam/tracker-dashboard.git
 
 # Navigate to project
 cd tracker-dashboard
